@@ -17,7 +17,7 @@ For those examples we use very simple entities for a imaginary app where users c
 
 ## fetch
 
-```json
+```graphql
 query Comment($id: ID!) {
   comment(id: $id) {
     id
