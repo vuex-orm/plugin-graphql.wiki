@@ -48,7 +48,7 @@ variables:
 
 ## persist
 
-```json
+```graphql
 mutation createComment($comment: CommentInput!) {
   createComment(comment: $comment) {
     id
@@ -86,7 +86,7 @@ variables:
 ## push
 
 
-```json
+```graphql
 mutation updateComment($comment: CommentInput!, $id: ID!) {
   updateComment(comment: $comment, id: $id) {
     id
@@ -123,7 +123,7 @@ variables:
 
 ## destroy
 
-```json
+```graphql
 mutation deleteComment($id: ID!) {
   deleteComment(id: $id) {
     id
