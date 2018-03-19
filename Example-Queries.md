@@ -15,7 +15,7 @@ For those examples we use very simple entities for a imaginary app where users c
 +----------------+
 ```
 
-## fetch
+## fetch with ID filter
 
 ```graphql
 query Comment($id: ID!) {
@@ -46,10 +46,41 @@ variables:
 }
 ```
 
+## fetch without ID filter
+
+```graphql
+query Comments() {
+  comments() {
+    nodes {
+      id
+      userId
+      text
+      createdAt
+      updatedAt
+
+      user {
+        id
+        firstname
+        lastname
+        email
+        createdAt
+        updatedAt
+      }
+    }
+  }
+}
+```
+
+variables:
+
+```json
+{ }
+```
+
 ## persist
 
 ```graphql
-mutation createComment($comment: CommentInput!) {
+mutation CreateComment($comment: CommentInput!) {
   createComment(comment: $comment) {
     id
     userId
@@ -87,8 +118,8 @@ variables:
 
 
 ```graphql
-mutation updateComment($comment: CommentInput!, $id: ID!) {
-  updateComment(comment: $comment, id: $id) {
+mutation UpdateComment($id: ID!, $comment: CommentInput!) {
+  updateComment(id: $id, comment: $comment) {
     id
     userId
     text
@@ -124,7 +155,7 @@ variables:
 ## destroy
 
 ```graphql
-mutation deleteComment($id: ID!) {
+mutation DeleteComment($id: ID!) {
   deleteComment(id: $id) {
     id
   }
