@@ -1,6 +1,6 @@
-This page lists example queries how vuex-orm-apollo will send them to you're GraphQL API and should help you to align your API with the expectations of this plugin.
+This page lists examples for all CRUD und custom queries, how to trigger them and how the query and variables  vuex-orm-apollo will send to youre GraphQL API look like. It should help you to align your API with the expectations of this plugin and get a quick overview how this plugin works.
 
-For those examples we use very simple entities for a imaginary app where users can write comments.
+For those examples we use very simple entities for a imaginary app where users can write and upvote comments.
 
 ```
 +----------------+          +----------------+
@@ -16,6 +16,10 @@ For those examples we use very simple entities for a imaginary app where users c
 ```
 
 ## fetch with ID filter
+
+```javascript
+store.dispatch('entities/comments/fetch', { id: 42 });
+```
 
 ```graphql
 query Comment($id: ID!) {
@@ -48,6 +52,10 @@ variables:
 
 ## fetch without ID filter
 
+```javascript
+store.dispatch('entities/comments/fetch');
+```
+
 ```graphql
 query Comments() {
   comments() {
@@ -79,6 +87,10 @@ variables:
 
 ## persist
 
+```javascript
+store.dispatch('entities/comments/persist', { id: 42 });
+```
+
 ```graphql
 mutation CreateComment($comment: CommentInput!) {
   createComment(comment: $comment) {
@@ -105,7 +117,8 @@ variables:
 ```json
 {
   "comment": {
-    "userId": 42,
+    "id": 42,
+    "userId": 2,
     "text": "Hello World!",
     "createdAt": "2018-02-22 15:46:07",
     "updatedAt": "2018-02-22 15:46:07"
@@ -116,6 +129,9 @@ variables:
 
 ## push
 
+```javascript
+store.dispatch('entities/comments/push', { data: { id: 42, userId: 2, text: 'Hello World!'} });
+```
 
 ```graphql
 mutation UpdateComment($id: ID!, $comment: CommentInput!) {
@@ -144,15 +160,17 @@ variables:
 {
   "id": 42,
   "comment": {
-    "userId": 42,
-    "text": "Hello World!",
-    "createdAt": "2018-02-22 15:46:07",
-    "updatedAt": "2018-02-22 15:46:07"
+    "userId": 2,
+    "text": "Hello World!"
   }
 }
 ```
 
 ## destroy
+
+```javascript
+store.dispatch('entities/comments/destroy', { id: 42 });
+```
 
 ```graphql
 mutation DeleteComment($id: ID!) {
@@ -167,5 +185,40 @@ variables:
 ```json
 {
   "id": 42
+}
+```
+
+## Custom  mutation
+
+```javascript
+store.dispatch('entities/comments/mutate', { mutation: 'upvoteComment', id: 17 });
+```
+
+```graphql
+mutation UpvoteComment($id: ID!) {
+  upvoteComment(id: $id) {
+    id
+    userId
+    text
+    createdAt
+    updatedAt
+
+    user {
+      id
+      firstname
+      lastname
+      email
+      createdAt
+      updatedAt
+    }
+  }
+}
+```
+
+variables:
+
+```json
+{
+  "id": 17
 }
 ```
