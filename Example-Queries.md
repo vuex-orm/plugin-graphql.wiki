@@ -18,7 +18,7 @@ For those examples we use very simple entities for a imaginary app where users c
 ## fetch with ID filter
 
 ```javascript
-store.dispatch('entities/comments/fetch', { id: 42 });
+store.dispatch('entities/comments/fetch', { filter: { id: 42 }});
 ```
 
 ```graphql
