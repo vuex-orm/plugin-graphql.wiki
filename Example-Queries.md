@@ -50,6 +50,46 @@ variables:
 }
 ```
 
+
+
+## fetch with complex filter
+
+```javascript
+store.dispatch('entities/comments/fetch', { filter: { userId: 42 }});
+```
+
+```graphql
+query Comment($userId: ID!) {
+  comments(filter: { userId: $userId }) {
+    nodes {
+      id
+      userId
+      text
+      createdAt
+      updatedAt
+
+      user {
+        id
+        firstname
+        lastname
+        email
+        createdAt
+        updatedAt
+      }
+    }
+  }
+}
+```
+
+variables:
+
+```json
+{
+  "id": 42
+}
+```
+
+
 ## fetch without ID filter
 
 ```javascript
