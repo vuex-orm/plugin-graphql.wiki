@@ -1,1 +1,1 @@
-Welcome to the vuex-orm-apollo wiki!
+Welcome to the wiki!
